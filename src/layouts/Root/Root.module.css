@@ -1,10 +1,31 @@
+/* ///////////////////////////////////////////////////////
+////////////////////// MOBILE DESIGN /////////////////////
+////////////////////////////////////////////////////////// */
+
 .root {
     display: flex;
     flex-direction: column;
     min-height: 100dvh;
+
+    /* Reserva el espacio ocupado por la navegación inferior */
+    padding-bottom: calc(
+        var(--navbar-height) + env(safe-area-inset-bottom, 0px)
+    );
 }
 
 .root__main {
     flex: 1;
-    min-width: 0;
+}
+
+
+/* ///////////////////////////////////////////////////////
+///////////////////// DESKTOP DESIGN /////////////////////
+////////////////////////////////////////////////////////// */
+
+@media (min-width: 1024px) {
+
+    .root {
+        padding-bottom: 0;
+    }
+
 }
