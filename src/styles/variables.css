@@ -1,7 +1,9 @@
 :root {
     /* COLORES PRINCIPALES */
-    --color-primary: #00dfe5;               /* Botones, enlaces y elementos activos */
-    --color-primary-hover: #00b8bf;         /* Color principal al pasar el ratón */
+    --color-primary: #00dfe5;                       /* Botones, enlaces y elementos activos */
+    --color-primary-hover: #00b8bf;                 /* Color principal al pasar el ratón */
+    --color-primary-soft: rgb(0 223 229 / 8%);       /* Fondo suave de elementos activos */
+    --color-primary-border: rgb(0 223 229 / 40%);    /* Bordes turquesa semitransparentes */
 
     /* COLORES DE FONDO */
     --color-background: #07121b;            /* Fondo general de la web */
@@ -54,10 +56,12 @@
     --shadow-panel: 0 4px 20px rgb(0 0 0 / 30%);           /* Profundidad de tarjetas y paneles */
     --shadow-glow: 0 0 15px rgb(0 223 229 / 25%);           /* Resplandor turquesa de elementos activos */
     --shadow-glow-error: 0 0 15px rgb(241 78 112 / 25%);    /* Resplandor rojo de errores y alertas */
+    --shadow-glow-soft: 0 0 12px rgb(0 223 229 / 15%); /* Resplandor suave de enlaces activos */
 
     /* DISTRIBUCIÓN GENERAL */
-    --max-width: 90rem;                     /* Ancho máximo del contenido en escritorio */
-    --container-padding: clamp(1rem, 3vw, 3rem);  /* Espaciado lateral adaptable a la pantalla */
+    --max-width: 90rem;                             /* Ancho máximo del contenido en escritorio */
+    --container-padding: clamp(1rem, 3vw, 3rem);    /* Espaciado lateral adaptable a la pantalla */
+    --navbar-height: 4.5rem;                        /* Altura de la navegación inferior móvil */
 
     /* TRANSICIONES */
     --transition-fast: 0.15s ease;          /* Cambios rápidos de color y estados interactivos */
