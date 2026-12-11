@@ -1,0 +1,65 @@
+:root {
+    /* COLORES PRINCIPALES */
+    --color-primary: #00dfe5;               /* Botones, enlaces y elementos activos */
+    --color-primary-hover: #00b8bf;         /* Color principal al pasar el ratón */
+
+    /* COLORES DE FONDO */
+    --color-background: #07121b;            /* Fondo general de la web */
+    --color-surface: #10232f;               /* Fondo de tarjetas, paneles y formularios */
+    --color-surface-elevated: #172f3d;      /* Fondo de elementos destacados o superpuestos */
+
+    /* COLORES DE TEXTO */
+    --color-text: #e5f4f7;                  /* Títulos y texto principal */
+    --color-text-muted: #91b0c0;            /* Descripciones, fechas y texto secundario */
+    --color-text-on-primary: #061018;       /* Texto sobre fondos de color principal */
+
+    /* COLORES DE ESTADO */
+    --color-success: #4de0a0;               /* Respuestas correctas y casos completados */
+    --color-warning: #ffbc42;               /* Advertencias y avisos del sistema */
+    --color-error: #f14e70;                 /* Errores, respuestas incorrectas y vidas */
+    --color-info: #00dfe5;                  /* Mensajes informativos del sistema */
+
+    /* BORDES */
+    --color-border: #24434e;                /* Bordes de tarjetas, formularios y separadores */
+    --radius-sm: 0.25rem;                   /* Esquinas ligeramente redondeadas */
+    --radius-md: 0.5rem;                    /* Botones y campos de formulario */
+    --radius-lg: 0.75rem;                   /* Tarjetas, expedientes y contenedores */
+    --radius-full: 50%;                     /* Elementos circulares como avatares e indicadores */
+
+    /* TIPOGRAFÍAS */
+    --font-primary: "Inter", sans-serif;    /* Textos generales, botones y formularios */
+    --font-heading: "Rajdhani", sans-serif; /* Títulos y encabezados de estética futurista */
+    --font-mono: "IBM Plex Mono", monospace; /* Códigos, enigmas y mensajes de terminal */
+
+    /* TAMAÑOS DE TEXTO */
+    /* clamp establece un tamaño mínimo, un valor adaptable y un tamaño máximo */
+    --font-size-xs: clamp(0.75rem, 0.72rem + 0.15vw, 0.875rem);     /* Etiquetas y pequeños indicadores */
+    --font-size-sm: clamp(0.875rem, 0.82rem + 0.25vw, 1rem);        /* Textos secundarios */
+    --font-size-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);      /* Texto general de la aplicación */
+    --font-size-lg: clamp(1.125rem, 1rem + 0.6vw, 1.5rem);          /* Subtítulos y preguntas de enigmas */
+    --font-size-xl: clamp(1.5rem, 1.2rem + 1.5vw, 2.25rem);         /* Títulos de secciones */
+    --font-size-2xl: clamp(2rem, 1.5rem + 2.5vw, 3.5rem);          /* Títulos principales de páginas */
+    --font-size-hero: clamp(2.5rem, 1.5rem + 5vw, 6rem);            /* Grandes títulos de portada */
+
+    /* ESPACIADOS */
+    --spacing-xs: 0.25rem;                  /* Separación entre elementos muy pequeños */
+    --spacing-sm: 0.5rem;                   /* Separación entre iconos, textos y etiquetas */
+    --spacing-md: 1rem;                     /* Espaciado general entre elementos */
+    --spacing-lg: 1.5rem;                   /* Espaciado interior de tarjetas y paneles */
+    --spacing-xl: 2rem;                     /* Separación entre bloques de contenido */
+    --spacing-2xl: 3rem;                    /* Separación entre secciones */
+    --spacing-3xl: 4rem;                    /* Separación entre grandes secciones */
+
+    /* SOMBRAS Y EFECTOS NEÓN */
+    --shadow-panel: 0 4px 20px rgb(0 0 0 / 30%);           /* Profundidad de tarjetas y paneles */
+    --shadow-glow: 0 0 15px rgb(0 223 229 / 25%);           /* Resplandor turquesa de elementos activos */
+    --shadow-glow-error: 0 0 15px rgb(241 78 112 / 25%);    /* Resplandor rojo de errores y alertas */
+
+    /* DISTRIBUCIÓN GENERAL */
+    --max-width: 90rem;                     /* Ancho máximo del contenido en escritorio */
+    --container-padding: clamp(1rem, 3vw, 3rem);  /* Espaciado lateral adaptable a la pantalla */
+
+    /* TRANSICIONES */
+    --transition-fast: 0.15s ease;          /* Cambios rápidos de color y estados interactivos */
+    --transition-normal: 0.3s ease;         /* Transiciones de tarjetas, menús y otros elementos */
+}
