@@ -1,0 +1,92 @@
+/* ///////////////////////////////////////////////////////
+////////////////////// MOBILE DESIGN /////////////////////
+////////////////////////////////////////////////////////// */
+
+.cases {
+    width: 100%;
+    flex: 1;
+    padding: var(--spacing-xl) var(--container-padding);
+
+    background-image:
+        linear-gradient(
+            rgb(7 18 27 / 65%),
+            var(--color-background)
+        ),
+        url("../../assets/images/background-cases.webp");
+
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+}
+
+.cases__container {
+    max-width: var(--max-width);
+    margin-inline: auto;
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xl);
+}
+
+
+/* CATÁLOGO DE CASOS/INVESTIGACIONES */
+
+.cases__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-lg);
+}
+
+
+/* ESTADOS DE CARGA Y ERROR */
+
+.cases__message {
+    padding: var(--spacing-xl);
+    color: var(--color-text-muted);
+    text-align: center;
+}
+
+.cases__message_error {
+    color: var(--color-error);
+}
+
+
+/* ///////////////////////////////////////////////////////
+////////////////////// TABLET DESIGN /////////////////////
+////////////////////////////////////////////////////////// */
+
+@media (min-width: 768px) {
+
+    .cases {
+        padding-block: var(--spacing-2xl);
+    }
+
+    .cases__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* ///////////////////////////////////////////////////////
+///////////////////// DESKTOP DESIGN /////////////////////
+////////////////////////////////////////////////////////// */
+
+
+@media (min-width: 1200px) {
+
+    .cases {
+        padding-block: var(--spacing-lg);
+    }
+
+    .cases__container {
+        max-width: 75rem;
+        gap: var(--spacing-2xl);
+    }
+
+    .cases__grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        column-gap: var(--spacing-xl);
+        row-gap: var(--spacing-xl);
+    }
+}
+
