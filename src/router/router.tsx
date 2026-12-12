@@ -7,6 +7,7 @@ import Ranking from "../pages/Ranking/Ranking";
 import Login from "../pages/Login/Login";
 import Register from "../pages/Register/Register";
 import NotFound from "../pages/NotFound/NotFound";
+import CaseDetail from "../pages/CaseDetail/CaseDetail";
 
 
 
@@ -38,6 +39,10 @@ const router = createBrowserRouter([
             {
                 path: "*",
                 element: <NotFound />
+            },
+            {
+                path: "cases/:id",
+                element: <CaseDetail />
             }
         ]
     }
