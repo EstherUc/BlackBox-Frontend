@@ -1,16 +1,15 @@
+import Hero from "../../components/Hero/Hero";
 import styles from "./Home.module.css";
 
 
 
 function Home() {
     return (
-        <section className={styles.home}>
-            <h1>BLACKBOX</h1>
-            <p>Sistema de investigaciones clasificadas</p>
+        <div className={styles.home}>
+            
+            <Hero />
 
-            <p>Nada desaparece del todo.</p>
-            <p>Toda verdad deja un rastro.</p>
-        </section>
+        </div>
     );
 }
 

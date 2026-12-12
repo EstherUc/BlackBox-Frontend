@@ -41,7 +41,7 @@
     --font-size-lg: clamp(1.125rem, 1rem + 0.6vw, 1.5rem);          /* Subtítulos y preguntas de enigmas */
     --font-size-xl: clamp(1.5rem, 1.2rem + 1.5vw, 2.25rem);         /* Títulos de secciones */
     --font-size-2xl: clamp(2rem, 1.5rem + 2.5vw, 3.5rem);          /* Títulos principales de páginas */
-    --font-size-hero: clamp(2.5rem, 1.5rem + 5vw, 6rem);            /* Grandes títulos de portada */
+    --font-size-hero: clamp(2rem, 1.4rem + 3vw, 4.5rem);            /* Grandes títulos de portada */
 
     /* ESPACIADOS */
     --spacing-xs: 0.25rem;                  /* Separación entre elementos muy pequeños */
@@ -56,7 +56,8 @@
     --shadow-panel: 0 4px 20px rgb(0 0 0 / 30%);           /* Profundidad de tarjetas y paneles */
     --shadow-glow: 0 0 15px rgb(0 223 229 / 25%);           /* Resplandor turquesa de elementos activos */
     --shadow-glow-error: 0 0 15px rgb(241 78 112 / 25%);    /* Resplandor rojo de errores y alertas */
-    --shadow-glow-soft: 0 0 12px rgb(0 223 229 / 15%); /* Resplandor suave de enlaces activos */
+    --shadow-glow-soft: 0 0 12px rgb(0 223 229 / 15%);      /* Resplandor suave de enlaces activos */
+    --shadow-glow-strong: 0 0 20px rgb(0 223 229 / 45%);    /* Resplandor intenso de elementos destacados */
 
     /* DISTRIBUCIÓN GENERAL */
     --max-width: 90rem;                             /* Ancho máximo del contenido en escritorio */
