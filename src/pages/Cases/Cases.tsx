@@ -1,6 +1,10 @@
 import { useState, useEffect } from "react";
 import { fetchCases } from "../../services/caseService";
 import type { Case } from "../../models/case.model";
+import CaseCard from "../../components/CaseCard/CaseCard";
+import SectionHeader from "../../components/SectionHeader/SectionHeader";
+import { FolderOpen } from "lucide-react";
+
 import styles from "./Cases.module.css";
 
 
@@ -50,28 +54,57 @@ export default function Cases() {
 
 
     return (
-
         <section className={styles.cases}>
 
-            <h1>Investigaciones</h1>
+            <div className={styles.cases__container}>
 
-            {loading && <p>Cargando investigaciones...</p>}
+                <SectionHeader
+                    title="Casos de investigación"
+                    description="Explora las investigaciones disponibles. Inicia sesión para resolverlas."
+                    level="h1"
+                    variant="left"
+                    icon={FolderOpen}
+                />
 
-            {error && <p>{error}</p>}
+                {loading && (
+                    <p className={styles.cases__message} role="status">
+                        Cargando investigaciones...
+                    </p>
+                )}
 
-            {!loading && !error && cases.length === 0 && (
-                <p>No hay investigaciones disponibles.</p>
-            )}
+                {error && (
+                    <p
+                        className={`${styles.cases__message} ${styles.cases__message_error}`}
+                        role="alert"
+                    >
+                        {error}
+                    </p>
+                )}
 
-            {!loading && !error && cases.map(caseData => (
+                {!loading && !error && cases.length === 0 && (
+                    <p className={styles.cases__message}>
+                        No hay investigaciones disponibles.
+                    </p>
+                )}
 
-                <article key={caseData._id}>
-                    <h2>{caseData.title}</h2>
-                    <p>{caseData.description}</p>
-                </article>
-                
-            ))}
+                {!loading && !error && (
+                    <div className={styles.cases__grid}>
+
+                        {cases.map(caseData => (
+                            <CaseCard
+                                key={caseData._id}
+                                caseData={caseData}
+                            />
+                        ))}
+
+                    </div>
+                )}
+
+            </div>
 
         </section>
     );
+
+
+
 }
