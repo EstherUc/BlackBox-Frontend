@@ -1,49 +1,63 @@
 const API_URL = import.meta.env.VITE_API_URL;
 
 
+//ERROR PERSONALIZADO DE LA API
+export class ApiError extends Error {
 
-//Función genérica para realizar peticiones a la API.
-//options: RequestInit - permite indicar el método HTTP, el Body, la señal de cancelación y otras opciones de fetch.
+    readonly status: number;
+
+    constructor(message: string, status: number) {
+
+        super(message);
+
+        this.name = "ApiError";
+        this.status = status;
+    }
+}
+
+
+//FUNCIÓN GENÉRICA PARA REALIZAR PETICIONES A LA API
+//RequestInit permite indicar el método HTTP, el body, vla señal de cancelación y otras opciones de fetch
 export const apiRequest = async <T>( endpoint: string, options: RequestInit = {}): Promise<T> => {
 
     const headers = new Headers(options.headers);
 
-    
-    if (options.body && !headers.has("Content-Type")) { //indicamos el formato JSON cuando enviamos datos.
+    //Indicamos el formato JSON cuando enviamos datos.
+    if (options.body && !headers.has("Content-Type")) {
         headers.set("Content-Type", "application/json");
     }
 
     const response = await fetch(`${API_URL}${endpoint}`, {
         ...options,
-        credentials: "include",  //Permite que el navegador envíe y reciba las cookies de autenticación en las peticiones entre el frontend y backend
+        credentials: "include",
         headers
     });
 
-    // Permitimos respuestas correctas sin contenido
-    if (response.status === 204) {
-        return undefined as T;
-    }
-    
-    
-    //Convertimos la respuesta a JSON si contiene este formato.
 
-    const contentType = response.headers.get("Content-Type"); //Consultamos el formato de la respuesta del servidor
+    const contentType = response.headers.get("Content-Type");   //consultamos el formato de la respuesta del servidor
 
-    const result = contentType?.includes("application/json") //Comprobamos si la respuesta es JSON antes de intentar convertirla
+    const result = contentType?.includes("application/json")
         ? await response.json()
         : null;
 
-    //Comprobamos si la API ha devuelto un error.
+
     if (!response.ok) {
-        throw new Error(result?.error || `Error HTTP ${response.status}`);
+        throw new ApiError(
+            result?.error || `Error HTTP ${response.status}`,
+            response.status
+        );
     }
 
 
-    // Comprobamos que la respuesta contiene los datos esperados.
+    if (response.status === 204) {     //Se permiten respuestas correctas sin contenido.
+        return undefined as T;
+    }
+
+
+    //comprobar que la respuesta contiene los datos esperados.
     if (!result || typeof result !== "object" || !("data" in result)) {
         throw new Error("Formato de respuesta inesperado");
     }
-
 
     return result.data;
 };

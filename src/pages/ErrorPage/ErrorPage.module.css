@@ -1,0 +1,99 @@
+.errorPage {
+    width: 100%;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-2xl) var(--container-padding);
+}
+
+.errorPage__container {
+    width: 100%;
+    max-width: 40rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-md);
+    text-align: center;
+}
+
+.errorPage__icon {
+    width: clamp(3rem, 6vw, 4.5rem);
+    height: auto;
+    color: var(--color-error);
+}
+
+.errorPage__label {
+    font-family: var(--font-mono);
+    font-size: var(--font-size-sm);
+    color: var(--color-error);
+    letter-spacing: 0.2em;
+}
+
+.errorPage__status {
+    font-family: var(--font-heading);
+    font-size: clamp(5rem, 14vw, 9rem);
+    line-height: 1;
+    color: var(--color-error);
+    text-shadow: 0 0 25px rgb(241 78 112 / 25%);
+}
+
+.errorPage__title {
+    font-size: var(--font-size-xl);
+}
+
+.errorPage__description {
+    color: var(--color-text-muted);
+    overflow-wrap: anywhere;
+}
+
+.errorPage__actions {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-lg);
+}
+
+.errorPage__primary,
+.errorPage__secondary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md);
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    transition: background-color var(--transition-fast);
+}
+
+.errorPage__primary {
+    background-color: var(--color-primary);
+    color: var(--color-text-on-primary);
+}
+
+.errorPage__primary:hover {
+    background-color: var(--color-primary-hover);
+}
+
+.errorPage__secondary {
+    color: var(--color-primary);
+    background-color: transparent;
+}
+
+.errorPage__secondary:hover {
+    background-color: var(--color-primary-soft);
+}
+
+
+/* TABLET Y ESCRITORIO */
+
+@media (min-width: 768px) {
+
+    .errorPage__actions {
+        flex-direction: row;
+        justify-content: center;
+    }
+
+}

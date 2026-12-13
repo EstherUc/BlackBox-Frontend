@@ -2,12 +2,13 @@ import { createBrowserRouter } from "react-router";
 
 import Root from "../layouts/Root/Root";
 import Home from "../pages/Home/Home";
-import Cases from "../pages/Cases/Cases";
+import Cases, { casesLoader } from "../pages/Cases/Cases";
 import Ranking from "../pages/Ranking/Ranking";
 import Login from "../pages/Login/Login";
 import Register from "../pages/Register/Register";
-import NotFound from "../pages/NotFound/NotFound";
-import CaseDetail from "../pages/CaseDetail/CaseDetail";
+import CaseDetail, { caseDetailLoader } from "../pages/CaseDetail/CaseDetail";
+import ErrorPage from "../pages/ErrorPage/ErrorPage";
+import Loading from "../components/Loading/Loading";
 
 
 
@@ -15,37 +16,58 @@ const router = createBrowserRouter([
     {
         path: "/",
         element: <Root />,
+        errorElement: <ErrorPage />,
+        hydrateFallbackElement: <Loading />,  //permite mostrar el componente Loading también cuando el usuario entra directamente en una dirección o recarga la página mientras se están recuperando los datos iniciales
+
         children: [
             {
-                index: true,
-                element: <Home />
-            },
-            {
-                path: "cases",
-                element: <Cases />
-            },
-            {
-                path: "ranking",
-                element: <Ranking />
-            },
-            {
-                path: "login",
-                element: <Login />
-            },
-            {
-                path: "register",
-                element: <Register />
-            },
-            {
-                path: "*",
-                element: <NotFound />
-            },
-            {
-                path: "cases/:id",
-                element: <CaseDetail />
+                errorElement: <ErrorPage />,
+
+                children: [
+                    {
+                        index: true,
+                        element: <Home />
+                    },
+                    {
+                        path: "cases",
+                        element: <Cases />,
+                        loader: casesLoader
+                    },
+                    {
+                        path: "cases/:id",
+                        element: <CaseDetail />,
+                        loader: caseDetailLoader
+                    },
+                    {
+                        path: "ranking",
+                        element: <Ranking />
+                    },
+                    {
+                        path: "login",
+                        element: <Login />
+                    },
+                    {
+                        path: "register",
+                        element: <Register />
+                    },
+                    {
+                        path: "*",
+                        loader: () => {
+                            throw new Response(
+                                "El recurso solicitado no existe en el sistema BLACKBOX.",
+                                { status: 404 }
+                            );
+                        }
+                    },
+            
+                ]
             }
         ]
     }
+
+
 ]);
+
+
 
 export default router;
