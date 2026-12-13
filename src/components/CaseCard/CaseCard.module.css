@@ -191,6 +191,41 @@
 }
 
 
+/* ESTADOS DE LAS INVESTIGACIONES */
+
+.card__status {
+    position: absolute;
+    top: var(--spacing-sm);
+    right: var(--spacing-sm);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    background-color: var(--color-background);
+    border: 1px solid currentColor;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.card__status--completed {
+    color: var(--color-success);
+}
+
+.card__status--active {
+    color: var(--color-warning);
+}
+
+.card__status--available {
+    color: var(--color-primary);
+}
+
+.card__status--locked {
+    color: var(--color-error);
+}
+
+
 /* NAVEGACIÓN CON TECLADO */
 
 .card:focus-within {
