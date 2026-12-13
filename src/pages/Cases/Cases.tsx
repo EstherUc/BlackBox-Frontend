@@ -4,10 +4,10 @@ import { FolderOpen } from "lucide-react";
 import { useUser } from "../../context/UserContext";
 import { fetchCases } from "../../services/caseService";
 import { fetchSessions } from "../../services/sessionService";
-import type { Case, CaseStatus } from "../../models/case.model";
 import type { Session } from "../../models/session.model";
 import CaseCard from "../../components/CaseCard/CaseCard";
 import SectionHeader from "../../components/SectionHeader/SectionHeader";
+import { getCaseStatus } from "../../utils/caseUtils";
 
 import styles from "./Cases.module.css";
 
@@ -65,31 +65,6 @@ function Cases() {
     }, [user]);
 
 
-    //Calculamos el estado de cada caso.
-    function getCaseStatus(caseData: Case): CaseStatus {
-
-        //Tiene alguna partida completada?
-        const completed = sessions.some(session => session.caseId === caseData._id && session.status === "completed" );
-
-        if (completed) return "completed";
-
-        //Tiene una partida activa?
-        const active = sessions.some(session => session.caseId === caseData._id && session.status === "active" );
-
-        if (active) return "active";
-
-        //Es el primer caso?
-        if (caseData.order === 1) return "available";
-
-        //Ha completado la investigación anterior?
-        const previousCase = cases.find(item => item.order === caseData.order - 1 );
-
-        const previousCompleted = sessions.some(session => session.caseId === previousCase?._id && session.status === "completed" );
-
-        //Si ha completado el caso anterior estará disponible, sino bloqueado
-        return previousCompleted ? "available" : "locked";
-    }
-
 
     return (
         <section className={styles.cases}>
@@ -119,7 +94,7 @@ function Cases() {
                                 key={caseData._id}
                                 caseData={caseData}
                                 status={user && !isLoading && !loadingSessions && !error
-                                    ? getCaseStatus(caseData)
+                                    ? getCaseStatus(caseData, cases, sessions)
                                     : undefined
                                 }
                             />
