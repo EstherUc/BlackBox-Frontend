@@ -79,7 +79,8 @@
     gap: var(--spacing-xs);
 }
 
-.register__field label {
+.register__field label,
+label.register__field {
     font-size: var(--font-size-sm);
     font-weight: 600;
 }
@@ -121,6 +122,7 @@
     outline: none;
     font: inherit;
     font-size: 1rem;
+    font-weight: 400;
     color: var(--color-text);
 }
 
