@@ -18,7 +18,7 @@ export class ApiError extends Error {
 
 //FUNCIÓN GENÉRICA PARA REALIZAR PETICIONES A LA API
 //RequestInit permite indicar el método HTTP, el body, vla señal de cancelación y otras opciones de fetch
-export const apiRequest = async <T>( endpoint: string, options: RequestInit = {}): Promise<T> => {
+export const apiRequest = async <T>( endpoint: string, options: RequestInit = {}, unwrapData: boolean = true): Promise<T> => {
 
     const headers = new Headers(options.headers);
 
@@ -48,9 +48,15 @@ export const apiRequest = async <T>( endpoint: string, options: RequestInit = {}
         );
     }
 
-
-    if (response.status === 204) {     //Se permiten respuestas correctas sin contenido.
+    //Se permiten respuestas correctas sin contenido
+    if (response.status === 204) {     
         return undefined as T;
+    }
+
+
+    //Se permiten respuestas que no contienen la propiedad data.
+    if (!unwrapData) {
+        return result as T;
     }
 
 
