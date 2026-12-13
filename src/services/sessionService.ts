@@ -1,5 +1,5 @@
 import { apiRequest } from "./apiServices";
-import type { Session } from "../models/session.model";
+import type { Session, CurrentEnigma, AnswerResult } from "../models/session.model";
 
 
 //TODAS LAS PARTIDAS DEL USUARIO
@@ -20,4 +20,18 @@ export const startSession = async (caseId: string): Promise<Session> => {
         method: "POST",
         body: JSON.stringify({ caseId })
     });
+};
+
+
+//ENIGMA ACTUAL DE UNA PARTIDA
+export const fetchCurrentEnigma = async ( id: string, signal?: AbortSignal): Promise<CurrentEnigma> => {
+
+    return apiRequest<CurrentEnigma>(`/sessions/${id}/enigma`, { signal });
+};
+
+
+//ENVIAR LA RESPUESTA DE UNA PARTIDA
+export const submitAnswer = async (id: string, answer: string): Promise<AnswerResult> => {
+
+    return apiRequest<AnswerResult>(`/sessions/${id}/answer`, { method: "POST",  body: JSON.stringify({ answer }) });
 };

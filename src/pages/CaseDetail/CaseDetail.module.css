@@ -390,6 +390,61 @@
 }
 
 
+/* ESTADOS DE LA INVESTIGACIÓN */
+
+.caseDetail__locked {
+    color: var(--color-error);
+}
+
+.caseDetail__active {
+    color: var(--color-warning);
+}
+
+.caseDetail__completed {
+    color: var(--color-success);
+}
+
+.caseDetail__available {
+    color: var(--color-primary);
+}
+
+
+/* PROGRESO DE LA PARTIDA */
+
+.caseDetail__progress {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+}
+
+
+/* BOTONES Y ERRORES */
+
+button.caseDetail__primary {
+    width: 100%;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button.caseDetail__primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.caseDetail__access .caseDetail__error {
+    color: var(--color-error);
+    font-size: var(--font-size-sm);
+}
+
+
 /* ///////////////////////////////////////////////////////
 ////////////////////// TABLET DESIGN /////////////////////
 ////////////////////////////////////////////////////////// */

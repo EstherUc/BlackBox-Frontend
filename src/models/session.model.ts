@@ -16,3 +16,48 @@ export interface Session {
     createdAt: string;
     updatedAt: string;
 }
+
+
+
+//Datos del expediente actual.
+export interface GameFile {
+    order: number;
+    title: string;
+    intro: string;
+    image?: string;
+}
+
+
+//Datos del enigma actual.
+export interface Enigma {
+    order: number;
+    code: string;
+    title: string;
+    question: string;
+    content: string;
+    image?: string;
+}
+
+
+//Información necesaria para mostrar el enigma.
+export interface CurrentEnigma {
+    sessionId: string;
+    remainingLives: number;
+    caseTitle: string;
+    caseImage?: string;
+    file: GameFile;
+    enigma: Enigma;
+}
+
+
+//Resultado de enviar una respuesta.
+export interface AnswerResult {
+    correct: boolean;
+    remainingLives: number;
+    status: SessionStatus;
+    currentFile?: number;
+    currentEnigma?: number;
+    pointsEarned?: number;
+    explanation?: string;
+    completionMessage?: string;
+}
