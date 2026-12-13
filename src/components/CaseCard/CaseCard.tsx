@@ -1,15 +1,43 @@
 import { Link } from "react-router";
-import { Folder, Eye, ArrowRight } from "lucide-react";
-import type { Case } from "../../models/case.model";
+import type { Case, CaseStatus } from "../../models/case.model";
 import styles from "./CaseCard.module.css";
+import {
+    Folder,
+    Eye,
+    ArrowRight,
+    CircleCheck,
+    CirclePlay,
+    LockOpen,
+    Lock
+} from "lucide-react";
+
 
 
 interface CaseCardProps {
     caseData: Case;
+    status?: CaseStatus;
 }
 
+const statusLabels = {
+    completed: "Completado",
+    active: "En curso",
+    available: "Disponible",
+    locked: "Bloqueado"
+};
 
-export default function CaseCard({ caseData }: CaseCardProps) {
+
+const statusIcons = {
+    completed: CircleCheck,
+    active: CirclePlay,
+    available: LockOpen,
+    locked: Lock
+};
+
+
+
+export default function CaseCard({ caseData, status }: CaseCardProps) {
+
+    const StatusIcon = status ? statusIcons[status] : null;
 
     return (
 
@@ -40,24 +68,22 @@ export default function CaseCard({ caseData }: CaseCardProps) {
                             </div>
                         )}
 
-                        <h2 className={styles.card__title}>
-                            {caseData.title}
-                        </h2>
+                        <h2 className={styles.card__title}>{caseData.title}</h2>
+
+                        {status && StatusIcon && (
+                           <span className={`${styles.card__status} ${styles[`card__status--${status}`]}`}>
+                               <StatusIcon size={16} aria-hidden="true" />
+                               {statusLabels[status]}
+                           </span>
+                        )}
 
                     </div>
 
                     {/* ACCESO A LA FICHA */}
-                    <Link
-                        to={`/cases/${caseData._id}`}
-                        className={styles.card__link}
-                        aria-label={`Ver detalles de ${caseData.title}`}
-                    >
+                    <Link to={`/cases/${caseData._id}`} className={styles.card__link} aria-label={`Ver detalles de ${caseData.title}`} >
                         <Eye size={18} />
                         <span>Ver detalles</span>
-                        <ArrowRight
-                            size={18}
-                            className={styles.card__arrow}
-                        />
+                        <ArrowRight size={18} className={styles.card__arrow} />
                     </Link>
 
                 </div>

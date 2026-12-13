@@ -7,3 +7,6 @@ export interface Case {
     description: string;
     image?: string;
 }
+
+
+export type CaseStatus = "completed" | "active" | "available" | "locked";
