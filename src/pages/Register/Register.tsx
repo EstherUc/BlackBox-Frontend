@@ -1,26 +1,15 @@
-import { useState } from "react";
-import type { FormEvent } from "react";
-import { Link, useNavigate } from "react-router";
-
-import {
-    UserPlus,
-    User,
-    Mail,
-    Lock,
-    Eye,
-    EyeOff,
-    AlertCircle
-} from "lucide-react";
-
-import type { RegisterBody } from "../../models/user.model";
+import { useState, type ChangeEvent, type FormEvent } from "react";
+import { Link, Navigate, useNavigate } from "react-router";
+import { UserPlus, User, Mail, Lock, Eye, EyeOff, AlertCircle } from "lucide-react";
+import { useUser } from "../../context/UserContext";
 import { register } from "../../services/authService";
-import { validateRegisterForm, hasErrors } from "../../services/ValidatorService";
-import type { RegisterErrors } from "../../services/ValidatorService";
+import { validateRegisterForm, hasErrors, type RegisterErrors } from "../../services/ValidatorService";
+import type { RegisterBody } from "../../models/user.model";
+
 import styles from "./Register.module.css";
 
 
-//Valores iniciales del formulario.
-const initialForm: RegisterBody = {
+const EMPTY_FORM: RegisterBody = {
     username: "",
     email: "",
     password: "",
@@ -28,353 +17,197 @@ const initialForm: RegisterBody = {
 };
 
 
-export default function Register() {
+function Register() {
 
+    const { user, isLoading } = useUser();
     const navigate = useNavigate();
 
-    const [form, setForm] = useState<RegisterBody>(initialForm);
+    const [userData, setUserData] = useState(EMPTY_FORM);
     const [errors, setErrors] = useState<RegisterErrors>({});
-    const [serverError, setServerError] = useState<string | null>(null);
-    const [isSubmitting, setIsSubmitting] = useState(false);
-
+    const [apiError, setApiError] = useState("");
+    const [isSending, setIsSending] = useState(false);
     const [showPassword, setShowPassword] = useState(false);
     const [showPasswordRepeat, setShowPasswordRepeat] = useState(false);
 
-
-    //ACTUALIZAMOS LOS CAMPOS DEL FORMULARIO
-
-    function handleChange(field: keyof RegisterBody, value: string) {
-
-        setForm(previous => ({ ...previous,[field]: value }));
-
-        // Limpiamos el error del campo que está modificando el usuario.
-        setErrors(previous => ({ ...previous, [field]: "" }));
-
-        setServerError(null);
-
+    //Si ya hay sesión, volvemos al catálogo.
+    if (user) {
+        return <Navigate to="/cases" replace />;
     }
 
+    //Actualizamos y validamos el formulario.
+    function handleChange(e: ChangeEvent<HTMLInputElement>) {
+        const { name, value } = e.target;
+        const updatedForm = { ...userData, [name]: value };
 
-    //ENVIAMOS EL FORMULARIO DE REGISTRO
+        setUserData(updatedForm);
 
-    async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+        const validation = validateRegisterForm(updatedForm);
 
-        event.preventDefault(); //Evita que el formulario provoque una recarga completa de la página
+        setErrors(prev => ({ ...prev, [name]: validation[name as keyof RegisterBody] }));
 
-        if (isSubmitting) {
-            return;
-        }
+        setApiError("");
+    }
 
-        setServerError(null);
+    //Validamos y enviamos el formulario.
+    async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+        e.preventDefault();
+        setApiError("");
 
-        const validationErrors = validateRegisterForm(form);
+        if (isSending || isLoading) return;
 
-        setErrors(validationErrors);
+        const formErrors = validateRegisterForm(userData);
+        setErrors(formErrors);
 
-        if (hasErrors(validationErrors)) {
-            return;
-        }
+        if (hasErrors(formErrors)) return;
 
-        setIsSubmitting(true);
+        setIsSending(true);
 
         try {
-
-            await register(form);
-
-            //cuando se registra correctamente redirigimos a Login
-            navigate("/login", { replace: true, state: { registered: true } });
-
+            await register(userData);
+            navigate("/login", { state: { registered: true }, replace: true });
         } catch (error) {
-
-            setServerError(
-                error instanceof Error
-                    ? error.message
-                    : "No se ha podido completar el registro"
-            );
-
+            setApiError(error instanceof Error ? error.message : "Error al registrar el usuario");
         } finally {
-
-            setIsSubmitting(false);
-
+            setIsSending(false);
         }
-
     }
 
-
     return (
-
         <section className={styles.register}>
-
             <div className={styles.register__panel}>
 
-                {/* CABECERA */}
-
                 <header className={styles.register__header}>
-
-                    <UserPlus className={styles.register__headerIcon} aria-hidden="true" />
-
+                    <UserPlus className={styles.register__headerIcon} />
                     <span className={styles.register__label}>NUEVO INVESTIGADOR</span>
-
                     <h1>Crear cuenta</h1>
-
-                    <p>
-                        Regístrate para acceder a las investigaciones
-                        clasificadas de BLACKBOX.
-                    </p>
-
+                    <p>Regístrate para acceder a las investigaciones clasificadas de BLACKBOX.</p>
                 </header>
 
+                <form className={styles.register__form} onSubmit={handleSubmit} noValidate>
 
-                {/* FORMULARIO */}
-
-                <form
-                    className={styles.register__form}
-                    onSubmit={handleSubmit}
-                    noValidate
-                    aria-busy={isSubmitting}
-                >
-
-                    {/* NOMBRE DE USUARIO */}
-
-                    <div className={styles.register__field}>
-
-                        <label htmlFor="username">Nombre de usuario</label>
-
+                    {/* Nombre de usuario */}
+                    <label className={styles.register__field}>
+                        Nombre de usuario
                         <div className={styles.register__inputWrapper}>
-
-                            <User size={20} aria-hidden="true" />
-
+                            <User size={20} />
                             <input
-                                id="username"
-                                name="username"
                                 type="text"
+                                name="username"
                                 placeholder="Tu nombre de investigador"
                                 autoComplete="username"
-                                value={form.username}
-                                onChange={event =>
-                                    handleChange("username", event.target.value)
-                                }
-                                aria-invalid={Boolean(errors.username)}
-                                aria-describedby={
-                                    errors.username ? "username-error" : undefined
-                                }
-                                disabled={isSubmitting}
-                                required
+                                value={userData.username}
+                                onChange={handleChange}
+                                aria-invalid={!!errors.username}
+                                disabled={isSending}
                             />
-
                         </div>
+                        {errors.username && <span className={styles.register__fieldError}>{errors.username}</span>}
+                    </label>
 
-                        {errors.username && (
-                            <span id="username-error" className={styles.register__fieldError} >
-                                {errors.username}
-                            </span>
-                        )}
-
-                    </div>
-
-
-                    {/* EMAIL */}
-
-                    <div className={styles.register__field}>
-
-                        <label htmlFor="email">Correo electrónico</label>
-
+                    {/* Email */}
+                    <label className={styles.register__field}>
+                        Correo electrónico
                         <div className={styles.register__inputWrapper}>
-
-                            <Mail size={20} aria-hidden="true" />
-
+                            <Mail size={20} />
                             <input
-                                id="email"
-                                name="email"
                                 type="email"
+                                name="email"
                                 placeholder="usuario@email.com"
                                 autoComplete="email"
-                                value={form.email}
-                                onChange={event =>
-                                    handleChange("email", event.target.value)
-                                }
-                                aria-invalid={Boolean(errors.email)}
-                                aria-describedby={
-                                    errors.email ? "email-error" : undefined
-                                }
-                                disabled={isSubmitting}
-                                required
+                                value={userData.email}
+                                onChange={handleChange}
+                                aria-invalid={!!errors.email}
+                                disabled={isSending}
                             />
-
                         </div>
+                        {errors.email && <span className={styles.register__fieldError}>{errors.email}</span>}
+                    </label>
 
-                        {errors.email && (
-                            <span id="email-error" className={styles.register__fieldError} >
-                                {errors.email}
-                            </span>
-                        )}
-
-                    </div>
-
-
-                    {/* CONTRASEÑA */}
-
+                    {/* Contraseña */}
                     <div className={styles.register__field}>
-
                         <label htmlFor="password">Contraseña</label>
-
                         <div className={styles.register__inputWrapper}>
-
-                            <Lock size={20} aria-hidden="true" />
-
+                            <Lock size={20} />
                             <input
                                 id="password"
-                                name="password"
                                 type={showPassword ? "text" : "password"}
+                                name="password"
                                 placeholder="Introduce tu contraseña"
                                 autoComplete="new-password"
-                                value={form.password}
-                                onChange={event =>
-                                    handleChange("password", event.target.value)
-                                }
-                                aria-invalid={Boolean(errors.password)}
-                                aria-describedby={
-                                    errors.password
-                                        ? "password-hint password-error"
-                                        : "password-hint"
-                                }
-                                disabled={isSubmitting}
-                                required
+                                value={userData.password}
+                                onChange={handleChange}
+                                aria-invalid={!!errors.password}
+                                disabled={isSending}
                             />
-
                             <button
                                 type="button"
                                 className={styles.register__toggle}
-                                onClick={() => setShowPassword(previous => !previous)}
-                                aria-label={
-                                    showPassword
-                                        ? "Ocultar contraseña"
-                                        : "Mostrar contraseña"
-                                }
+                                onClick={() => setShowPassword(!showPassword)}
+                                aria-label={showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
                             >
-                                {showPassword
-                                    ? <EyeOff size={20} />
-                                    : <Eye size={20} />}
+                                {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
                             </button>
-
                         </div>
 
-                        <small id="password-hint" className={styles.register__hint} >
-                            Mínimo 8 caracteres, una mayúscula,
-                            una minúscula, un número y un símbolo.
-                        </small>
-
-                        {errors.password && (
-                            <span id="password-error" className={styles.register__fieldError} >
-                                {errors.password}
-                            </span>
+                        {errors.password ? (
+                            <span className={styles.register__fieldError}>{errors.password}</span>
+                        ) : (
+                            <small className={styles.register__hint}>
+                                Mínimo 8 caracteres, una mayúscula, una minúscula, un número y un símbolo.
+                            </small>
                         )}
-
                     </div>
 
-
-                    {/* CONFIRMACIÓN DE CONTRASEÑA */}
-
+                    {/* Confirmación de contraseña */}
                     <div className={styles.register__field}>
-
                         <label htmlFor="passwordRepeat">Confirmar contraseña</label>
-
                         <div className={styles.register__inputWrapper}>
-
-                            <Lock size={20} aria-hidden="true" />
-
+                            <Lock size={20} />
                             <input
                                 id="passwordRepeat"
-                                name="passwordRepeat"
                                 type={showPasswordRepeat ? "text" : "password"}
+                                name="passwordRepeat"
                                 placeholder="Repite tu contraseña"
                                 autoComplete="new-password"
-                                value={form.passwordRepeat}
-                                onChange={event =>
-                                    handleChange("passwordRepeat", event.target.value)
-                                }
-                                aria-invalid={Boolean(errors.passwordRepeat)}
-                                aria-describedby={
-                                    errors.passwordRepeat
-                                        ? "passwordRepeat-error"
-                                        : undefined
-                                }
-                                disabled={isSubmitting}
-                                required
+                                value={userData.passwordRepeat}
+                                onChange={handleChange}
+                                aria-invalid={!!errors.passwordRepeat}
+                                disabled={isSending}
                             />
-
                             <button
                                 type="button"
                                 className={styles.register__toggle}
-                                onClick={() =>
-                                    setShowPasswordRepeat(previous => !previous)
-                                }
-                                aria-label={
-                                    showPasswordRepeat
-                                        ? "Ocultar confirmación de contraseña"
-                                        : "Mostrar confirmación de contraseña"
-                                }
+                                onClick={() => setShowPasswordRepeat(!showPasswordRepeat)}
+                                aria-label={showPasswordRepeat ? "Ocultar contraseña" : "Mostrar contraseña"}
                             >
-                                {showPasswordRepeat
-                                    ? <EyeOff size={20} />
-                                    : <Eye size={20} />}
+                                {showPasswordRepeat ? <EyeOff size={20} /> : <Eye size={20} />}
                             </button>
-
                         </div>
-
-                        {errors.passwordRepeat && (
-                            <span id="passwordRepeat-error" className={styles.register__fieldError} >
-                                {errors.passwordRepeat}
-                            </span>
-                        )}
-
+                        {errors.passwordRepeat && <span className={styles.register__fieldError}>{errors.passwordRepeat}</span>}
                     </div>
 
-
-                    {/* ERRORES DEVUELTOS POR LA API */}
-
-                    {serverError && (
-
-                        <div className={styles.register__serverError} role="alert" >
-                            <AlertCircle size={20} aria-hidden="true" />
-                            <span>{serverError}</span>
+                    {apiError && (
+                        <div className={styles.register__serverError} role="alert">
+                            <AlertCircle size={20} />
+                            <span>{apiError}</span>
                         </div>
-
                     )}
 
-
-                    {/* BOTÓN DE REGISTRO */}
-
-                    <button
-                        type="submit"
-                        className={styles.register__submit}
-                        disabled={isSubmitting}
-                    >
-
-                        <UserPlus size={20} aria-hidden="true" />
-
-                        {isSubmitting
-                            ? "Creando cuenta..."
-                            : "Crear cuenta"}
-
+                    <button className={styles.register__submit} disabled={isSending || isLoading}>
+                        <UserPlus size={20} />
+                        {isSending ? "Creando cuenta..." : "Crear cuenta"}
                     </button>
 
                 </form>
 
-
-                {/* ENLACE AL INICIO DE SESIÓN */}
-
                 <div className={styles.register__footer}>
-
                     <span>¿Ya tienes una cuenta?</span>
-
                     <Link to="/login">Iniciar sesión</Link>
-
                 </div>
 
             </div>
-
         </section>
-
     );
 }
+
+export default Register;
