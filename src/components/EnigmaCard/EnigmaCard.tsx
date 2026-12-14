@@ -17,11 +17,13 @@ interface EnigmaCardProps {
 function EnigmaCard({enigma, answer, result, isSending,onChange, onSubmit, onContinue}: EnigmaCardProps) {
 
     return (
-        <section className={styles.enigmaCard}>
+        <section className={`${styles.enigmaCard} ${result?.correct ? styles.enigmaCard_solved : ""}`}>
 
-            <span className={styles.enigmaCard__label}>ENIGMA 0{enigma.order} / 03</span>
+            <div className={styles.enigmaCard__header}>
+                <h2>{enigma.title}</h2>
 
-            <h2>{enigma.title}</h2>
+                <span className={styles.enigmaCard__label}>ENIGMA 0{enigma.order} / 03</span>
+            </div>
 
             {/* EVIDENCIAS */}
 
