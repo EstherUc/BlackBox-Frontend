@@ -1,0 +1,85 @@
+.game {
+    width: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: var(--spacing-md) var(--container-padding);
+
+    background:
+        linear-gradient(
+            rgb(7 18 27 / 85%),
+            var(--color-background)
+        ),
+        url("../../assets/images/background-cases.webp")
+        center / cover no-repeat;
+}
+
+.game__container {
+    width: 100%;
+    max-width: var(--max-width);
+    flex: 1;
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.game__back {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+}
+
+.game__back:hover {
+    color: var(--color-primary);
+}
+
+
+/* DISTRIBUCIÓN DEL JUEGO */
+
+.game__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-md);
+    align-items: start;
+}
+
+.game__content {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.game__error {
+    color: var(--color-error);
+    font-size: var(--font-size-sm);
+}
+
+
+/* ESCRITORIO */
+
+@media (min-width: 1024px) {
+
+    .game__layout {
+        grid-template-columns: 17rem minmax(0, 1fr);
+        gap: var(--spacing-lg);
+        align-items: stretch;
+    }
+
+    .game {
+        padding-block: var(--spacing-sm);
+    }
+
+    .game__container {
+        gap: var(--spacing-sm);
+        justify-content: center;
+    }
+
+    .game__content {
+        gap: var(--spacing-sm);
+    }
+
+}
