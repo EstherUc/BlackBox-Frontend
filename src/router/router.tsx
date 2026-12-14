@@ -9,6 +9,8 @@ import Register from "../pages/Register/Register";
 import CaseDetail, { caseDetailLoader } from "../pages/CaseDetail/CaseDetail";
 import ErrorPage from "../pages/ErrorPage/ErrorPage";
 import Loading from "../components/Loading/Loading";
+import Game from "../pages/Game/Game";
+import ProtectedRoute from "../components/ProtectedRoute/ProtectedRoute";
 
 
 
@@ -49,6 +51,15 @@ const router = createBrowserRouter([
                     {
                         path: "register",
                         element: <Register />
+                    },
+                    {
+                        element: <ProtectedRoute />,
+                        children: [
+                            {
+                                path: "game/:sessionId",
+                                element: <Game />
+                            }
+                        ]
                     },
                     {
                         path: "*",

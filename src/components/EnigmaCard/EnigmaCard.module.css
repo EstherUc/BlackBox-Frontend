@@ -1,0 +1,168 @@
+.enigmaCard {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-primary-border);
+    border-radius: var(--radius-lg);
+}
+
+.enigmaCard__label {
+    color: var(--color-primary);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    letter-spacing: 0.1em;
+}
+
+.enigmaCard h2 {
+    font-size: var(--font-size-lg);
+}
+
+.enigmaCard h3 {
+    font-size: var(--font-size-base);
+}
+
+
+/* EVIDENCIAS */
+
+.enigmaCard__evidence {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm);
+    background-color: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+.enigmaCard__evidence p {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-family: var(--font-mono);
+    font-size: var(--font-size-sm);
+}
+
+.enigmaCard__imageLink {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    cursor: zoom-in;
+}
+
+.enigmaCard__imageLink img {
+    width: 100%;
+    max-height: 20rem;
+    object-fit: contain;
+    border-radius: var(--radius-md);
+}
+
+.enigmaCard__imageLink span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-xs);
+    color: var(--color-primary);
+    font-size: var(--font-size-xs);
+}
+
+
+/* FORMULARIO */
+
+.enigmaCard__form,
+.enigmaCard__feedback {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.enigmaCard__form label {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+}
+
+.enigmaCard__actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.enigmaCard__actions input {
+    width: 100%;
+    min-width: 0;
+    padding: 0.75rem;
+    background-color: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    color: var(--color-text);
+    font: inherit;
+}
+
+.enigmaCard__button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    padding: 0.75rem;
+    background-color: var(--color-primary);
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius-md);
+    color: var(--color-text-on-primary);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.enigmaCard__button:hover:not(:disabled) {
+    background-color: var(--color-primary-hover);
+}
+
+.enigmaCard__button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* RESULTADOS */
+
+.enigmaCard__success {
+    color: var(--color-success);
+}
+
+.enigmaCard__error {
+    color: var(--color-error);
+}
+
+
+/* TABLET Y ESCRITORIO */
+
+@media (min-width: 768px) {
+
+    .enigmaCard__actions {
+        flex-direction: row;
+    }
+
+    .enigmaCard__actions input {
+        flex: 1;
+    }
+
+    .enigmaCard__button {
+        flex-shrink: 0;
+    }
+}
+
+
+/* ESCRITORIO */
+
+@media (min-width: 1024px) {
+
+    .enigmaCard {
+        padding: 0.75rem var(--spacing-md);
+    }
+
+    .enigmaCard__imageLink img {
+        max-height: clamp(10rem, 29dvh, 23rem);
+    }
+
+}
