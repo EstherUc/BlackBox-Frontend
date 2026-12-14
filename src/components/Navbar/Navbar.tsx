@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router";
-import { House, Folder, Trophy, UserRound, LogOut } from "lucide-react";
+import { House, Folder, UserRound, LogOut } from "lucide-react";
 import { useUser } from "../../context/UserContext";
 import logo from "../../assets/images/logo_blackbox.png";
 import styles from "./Navbar.module.css";
@@ -9,7 +9,6 @@ import styles from "./Navbar.module.css";
 const navLinks = [
     { path: "/", label: "Inicio", icon: House },
     { path: "/cases", label: "Casos", icon: Folder },
-    { path: "/ranking", label: "Ranking", icon: Trophy }
 ];
 
 

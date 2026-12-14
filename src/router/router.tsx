@@ -3,7 +3,6 @@ import { createBrowserRouter } from "react-router";
 import Root from "../layouts/Root/Root";
 import Home from "../pages/Home/Home";
 import Cases, { casesLoader } from "../pages/Cases/Cases";
-import Ranking from "../pages/Ranking/Ranking";
 import Login from "../pages/Login/Login";
 import Register from "../pages/Register/Register";
 import CaseDetail, { caseDetailLoader } from "../pages/CaseDetail/CaseDetail";
@@ -39,10 +38,6 @@ const router = createBrowserRouter([
                         path: "cases/:id",
                         element: <CaseDetail />,
                         loader: caseDetailLoader
-                    },
-                    {
-                        path: "ranking",
-                        element: <Ranking />
                     },
                     {
                         path: "login",
