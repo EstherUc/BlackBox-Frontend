@@ -3,7 +3,8 @@ import {
     FolderOpen,
     Lock,
     CircleCheck,
-    Puzzle
+    Puzzle,
+    StickyNote
 } from "lucide-react";
 
 import styles from "./GameSidebar.module.css";
@@ -15,10 +16,11 @@ interface GameSidebarProps {
     lives: number;
     progress: number;
     currentFile: number;
+    onOpenNotes: () => void;
 }
 
 
-function GameSidebar({ title, image, lives, progress, currentFile }: GameSidebarProps) {
+function GameSidebar({ title, image, lives, progress, currentFile, onOpenNotes }: GameSidebarProps) {
 
     return (
         <aside className={styles.sidebar}>
@@ -101,6 +103,17 @@ function GameSidebar({ title, image, lives, progress, currentFile }: GameSidebar
                     </div>
                 ))}
             </div>
+        
+            {/* TABLERO DE NOTAS */}
+
+            <button
+                type="button"
+                className={styles.sidebar__notes}
+                onClick={onOpenNotes}
+            >
+                <StickyNote size={20} />
+                Tablero de notas
+            </button>
 
         </aside>
     );
