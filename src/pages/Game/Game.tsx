@@ -8,6 +8,7 @@ import FileCard from "../../components/FileCard/FileCard";
 import EnigmaCard from "../../components/EnigmaCard/EnigmaCard";
 import GameResult from "../../components/GameResult/GameResult";
 import Loading from "../../components/Loading/Loading";
+import NotesBoard from "../../components/NotesBoard/NotesBoard";
 
 import styles from "./Game.module.css";
 
@@ -22,6 +23,7 @@ function Game() {
     const [isLoading, setIsLoading] = useState(true);
     const [isSending, setIsSending] = useState(false);
     const [error, setError] = useState("");
+    const [showNotes, setShowNotes] = useState(false);
 
 
     //Recuperamos la partida y su enigma actual
@@ -163,6 +165,7 @@ function Game() {
                             lives={lives}
                             progress={progress}
                             currentFile={current.file.order}
+                            onOpenNotes={() => setShowNotes(true)}
                         />
 
                         <div className={styles.game__content}>
@@ -192,6 +195,19 @@ function Game() {
                 )}
 
             </div>
+
+            {/* TABLERO DE NOTAS */}
+
+            {showNotes && current && status === "active" && (
+                <NotesBoard
+                    key={`${session.userId}-${session.caseId}`}
+                    userId={session.userId}
+                    caseId={session.caseId}
+                    caseTitle={current.caseTitle}
+                    onClose={() => setShowNotes(false)}
+                />
+            )}
+
         </section>
     );
 }
