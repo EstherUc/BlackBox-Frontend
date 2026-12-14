@@ -9,11 +9,20 @@
     border-radius: var(--radius-lg);
 }
 
+
+.enigmaCard__header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+}
+
+
 .enigmaCard__label {
     color: var(--color-primary);
     font-family: var(--font-mono);
     font-size: var(--font-size-xs);
     letter-spacing: 0.1em;
+    white-space: nowrap;
 }
 
 .enigmaCard h2 {
@@ -153,6 +162,8 @@
 }
 
 
+
+
 /* ESCRITORIO */
 
 @media (min-width: 1024px) {
@@ -161,8 +172,19 @@
         padding: 0.75rem var(--spacing-md);
     }
 
+    .enigmaCard__header {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        gap: var(--spacing-md);
+    }
+
     .enigmaCard__imageLink img {
         max-height: clamp(10rem, 29dvh, 23rem);
+    }
+
+    .enigmaCard_solved .enigmaCard__imageLink img {
+        max-height: clamp(8rem, 21dvh, 17rem);
     }
 
 }
