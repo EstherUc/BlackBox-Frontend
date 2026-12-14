@@ -10,13 +10,13 @@ Este repositorio contiene el frontend, desarrollado como proyecto individual de 
 
 ## Funcionalidades
 
-- Catálogo de investigaciones y ficha individual de cada caso.
+- Catálogo de casos y ficha individual de cada uno.
 - Registro, inicio y cierre de sesión mediante JWT en cookies HttpOnly.
 - Contexto global de usuario y protección de las rutas del juego.
-- Estados de las investigaciones: disponible, bloqueada, en curso y completada.
+- Estados de los casos: disponible, bloqueado, en curso y completado.
 - Inicio, recuperación y repetición de partidas.
 - Resolución de enigmas con evidencias, control de vidas, progreso y explicaciones.
-- Resultado final de la investigación y puntuación.
+- Resultado final de los casos y puntuación.
 - Tablero de notas con creación, edición y eliminación de anotaciones, guardadas mediante localStorage por usuario y caso.
 - Gestión de errores y estados de carga.
 - Diseño responsive con navegación adaptada a dispositivos móviles.
@@ -25,7 +25,7 @@ Este repositorio contiene el frontend, desarrollado como proyecto individual de 
 
 - El juego está organizado en seis casos, cada uno con tres expedientes de tres enigmas.
 - Cada partida comienza con seis vidas. Una respuesta incorrecta resta una vida y una correcta permite avanzar al siguiente enigma.
-- La investigación termina al resolver los nueve enigmas o al agotar las vidas.
+- El caso termina al resolver los nueve enigmas o al agotar las vidas.
 - Completar un caso desbloquea el siguiente.
 - Solo completar un caso en el primer intento otorga puntos, equivalentes a las vidas restantes. Los reintentos no puntúan.
 - El progreso de las partidas se guarda en MongoDB a través de la API. Las notas se guardan en el navegador.
