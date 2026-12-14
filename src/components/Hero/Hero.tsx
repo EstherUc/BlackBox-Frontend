@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { FolderOpen, Trophy, ArrowRight } from "lucide-react";
+import { FolderOpen, ArrowRight } from "lucide-react";
 import logo from "../../assets/images/logo.png";
 import styles from "./Hero.module.css";
 
@@ -46,11 +46,6 @@ function Hero() {
                             <FolderOpen size={22} aria-hidden="true" />
                             Explorar casos
                             <ArrowRight size={20} aria-hidden="true" />
-                        </Link>
-
-                        <Link to="/ranking" className={styles.hero__secondary}>
-                            <Trophy size={22} aria-hidden="true" />
-                            Ver ranking
                         </Link>
 
                     </div>
