@@ -1,0 +1,156 @@
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-primary-border);
+    border-radius: var(--radius-lg);
+}
+
+.sidebar__cover {
+    display: none;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+}
+
+.sidebar__title > span {
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    color: var(--color-primary);
+}
+
+.sidebar__title h1 {
+    font-size: var(--font-size-lg);
+}
+
+.sidebar__section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+}
+
+.sidebar__section > span {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.sidebar__hearts {
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+.sidebar__heart {
+    color: var(--color-error);
+    fill: var(--color-error);
+}
+
+.sidebar__heartEmpty {
+    color: var(--color-border);
+}
+
+
+/* PROGRESO */
+
+.sidebar__progress {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    gap: var(--spacing-xs);
+}
+
+.sidebar__segment,
+.sidebar__segmentActive {
+    height: 0.45rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-border);
+}
+
+.sidebar__segmentActive {
+    background-color: var(--color-primary);
+    box-shadow: var(--shadow-glow-soft);
+}
+
+
+/* EXPEDIENTES */
+
+.sidebar__files {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    padding-top: var(--spacing-md);
+    border-top: 1px solid var(--color-border);
+}
+
+.sidebar__files h2 {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+}
+
+.sidebar__file {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+}
+
+.sidebar__file--active {
+    color: var(--color-primary);
+    background-color: var(--color-primary-soft);
+    border-color: var(--color-primary-border);
+}
+
+
+.sidebar__file--completed {
+    color: var(--color-success);
+    border-color: var(--color-success);
+    background-color: rgb(77 224 160 / 5%);
+}
+
+.sidebar__file--locked {
+    color: var(--color-error);
+    border-color: rgb(241 78 112 / 25%);
+    background-color: rgb(241 78 112 / 5%);
+}
+
+
+/* TABLERO DE NOTAS */
+
+.sidebar__notes {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    width: 100%;
+    margin-top: auto;
+    padding: 0.75rem;
+    background-color: rgb(255 188 66 / 5%);
+    border: 1px solid var(--color-warning);
+    border-radius: var(--radius-md);
+    color: var(--color-warning);
+    font: inherit;
+    font-size: var(--font-size-sm);
+    cursor: pointer;
+}
+
+.sidebar__notes:hover {
+    background-color: rgb(255 188 66 / 15%);
+}
+
+/* ESCRITORIO */
+
+@media (min-width: 1024px) {
+
+    .sidebar__cover {
+        display: block;
+    }
+
+}

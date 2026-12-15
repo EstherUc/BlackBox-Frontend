@@ -1,0 +1,54 @@
+/* ///////////////////////////////////////////////////////
+////////////////////// MOBILE DESIGN /////////////////////
+////////////////////////////////////////////////////////// */
+
+
+.footer{
+    background: var(--color-background);
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+}
+
+
+.footer__container {
+    width: 100%;
+    padding: var(--spacing-sm) var(--container-padding);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* Ocultamos la descripción para reducir el espacio en móvil */
+.footer__description {
+    display: none;
+}
+
+.footer__copyright {
+    text-align: center;
+}
+
+
+/* ///////////////////////////////////////////////////////
+///////////////////// DESKTOP DESIGN /////////////////////
+////////////////////////////////////////////////////////// */
+
+
+@media (min-width: 1024px) {
+
+    .footer {
+        font-size: var(--font-size-xs);
+    }
+
+    .footer__container {
+        justify-content: space-between;
+        gap: var(--spacing-md);
+        padding-block: var(--spacing-sm);
+    }
+
+    .footer__description {
+        display: block;
+    }
+
+}

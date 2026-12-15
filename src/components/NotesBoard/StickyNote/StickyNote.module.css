@@ -1,0 +1,79 @@
+.stickyNote {
+    position: relative;
+    min-width: 0;
+    min-height: 12rem;
+    display: flex;
+    flex-direction: column;
+    padding: var(--spacing-lg) var(--spacing-md) var(--spacing-sm);
+    box-shadow: 3px 5px 8px rgb(0 0 0 / 30%);
+    transform: rotate(-2deg);
+    transition: transform var(--transition-fast);
+}
+
+.stickyNote:nth-child(even) {
+    transform: rotate(2deg);
+}
+
+.stickyNote:hover,
+.stickyNote:focus-within {
+    transform: rotate(0);
+}
+
+
+/* CHINCHETA */
+
+.stickyNote__pin {
+    position: absolute;
+    top: 0.5rem;
+    left: 50%;
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle at 30% 30%,
+        #ff8a80,
+        #a52828 70%
+    );
+    box-shadow: 2px 3px 3px rgb(0 0 0 / 35%);
+    transform: translateX(-50%);
+}
+
+
+/* CONTENIDO */
+
+.stickyNote__content {
+    width: 100%;
+    flex: 1;
+    min-height: 8rem;
+    padding: var(--spacing-sm) 0;
+    background: transparent;
+    border: none;
+    color: #293238;
+    font-family: var(--font-mono);
+    font-size: var(--font-size-sm);
+    line-height: 1.5;
+    resize: none;
+}
+
+.stickyNote__content::placeholder {
+    color: #656565;
+}
+
+
+/* ELIMINAR NOTA */
+
+.stickyNote__delete {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-end;
+    padding: var(--spacing-xs);
+    background: transparent;
+    border: none;
+    color: #555;
+    cursor: pointer;
+}
+
+.stickyNote__delete:hover {
+    color: #b91c1c;
+}

@@ -1,0 +1,40 @@
+.loading {
+    width: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-2xl);
+    min-height: 15rem;
+}
+
+.loading__icon {
+    width: 3rem;
+    height: 3rem;
+    color: var(--color-primary);
+    animation: spin 1s linear infinite;
+}
+
+.loading__message {
+    font-family: var(--font-mono);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    text-align: center;
+}
+
+
+/* ANIMACIÓN DEL INDICADOR DE CARGA */
+
+@keyframes spin {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+
+}

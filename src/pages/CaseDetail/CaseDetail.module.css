@@ -1,0 +1,493 @@
+/* ///////////////////////////////////////////////////////
+////////////////////// MOBILE DESIGN /////////////////////
+////////////////////////////////////////////////////////// */
+
+.caseDetail {
+    width: 100%;
+    flex: 1;
+
+    padding: var(--spacing-lg) var(--container-padding);
+
+    background-image:
+        linear-gradient(
+            rgb(7 18 27 / 65%),
+            var(--color-background)
+        ),
+        url("../../assets/images/background-cases.webp");
+
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+}
+
+.caseDetail__container {
+    max-width: 75rem;
+    margin-inline: auto;
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xl);
+}
+
+
+/* RUTA DE NAVEGACIÓN */
+
+.caseDetail__breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+
+    padding-bottom: var(--spacing-md);
+    border-bottom: 1px solid var(--color-border);
+
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+}
+
+.caseDetail__breadcrumb a {
+    display: flex;
+    align-items: center;
+
+    transition: color var(--transition-fast);
+}
+
+.caseDetail__breadcrumb a:hover {
+    color: var(--color-primary);
+}
+
+.caseDetail__breadcrumb > svg {
+    color: var(--color-primary);
+}
+
+
+/* DISTRIBUCIÓN DE LA FICHA */
+
+.caseDetail__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: var(--spacing-xl);
+}
+
+
+/* EXPEDIENTE FÍSICO */
+
+.caseDetail__dossier {
+    position: relative;
+
+    width: 100%;
+    max-width: 29rem;
+    aspect-ratio: 4 / 5;
+
+    margin-inline: auto;
+    padding: 21% 12% 10%;
+
+    background-image:
+        url("../../assets/images/dossier-paper.webp");
+
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+
+}
+
+
+/* FOTOGRAFÍA DEL CASO */
+
+.caseDetail__photo {
+    position: relative;
+    margin-top: 1rem;
+    padding: 3%;
+    background-color: #dfcba5;
+    box-shadow: 0 4px 8px rgb(0 0 0 / 35%);
+    transform: rotate(-3deg);
+}
+
+.caseDetail__image {
+    width: 100%;
+    aspect-ratio: 16 / 13;
+    object-fit: cover;
+}
+
+.caseDetail__placeholder {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    aspect-ratio: 16 / 13;
+
+    color: var(--color-primary);
+    background-color: var(--color-background);
+}
+
+
+/* SELLO DE CLASIFICADO */
+
+.caseDetail__stamp {
+    position: absolute;
+    bottom: -5%;
+    right: -3%;
+
+    padding: var(--spacing-xs) var(--spacing-sm);
+
+    color: #962e27;
+    background-color: rgb(223 203 165 / 85%);
+
+    border: 3px double currentColor;
+    border-radius: var(--radius-sm);
+
+    font-family: var(--font-mono);
+    font-size: clamp(0.9rem, 2.5vw, 1.6rem);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+
+    transform: rotate(-9deg);
+}
+
+
+/* INFORMACIÓN IMPRESA */
+
+.caseDetail__document {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-sm);
+
+    margin-top: 9%;
+
+    color: #392e20;
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+}
+
+.caseDetail__metadata {
+    flex: 1;
+    min-width: 0;
+}
+
+.caseDetail__metadata > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+
+    padding-block: var(--spacing-xs);
+
+    border-bottom: 1px solid rgb(57 46 32 / 45%);
+}
+
+.caseDetail__metadata dt {
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.caseDetail__metadata dd {
+    margin: 0;
+}
+
+
+/* SELLO DEL SISTEMA BLACKBOX */
+
+.caseDetail__seal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    width: clamp(3rem, 7vw, 5rem);
+    aspect-ratio: 1;
+
+    border: 4px double currentColor;
+    border-radius: var(--radius-full);
+
+    color: #80613d;
+    opacity: 0.7;
+
+    transform: rotate(-12deg);
+}
+
+.caseDetail__seal svg {
+    width: 65%;
+    height: 65%;
+}
+
+
+/* INFORMACIÓN DIGITAL */
+
+.caseDetail__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+
+    min-width: 0;
+}
+
+.caseDetail__code {
+    color: var(--color-primary);
+
+    font-family: var(--font-mono);
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+
+    letter-spacing: 0.1em;
+}
+
+.caseDetail__title {
+    font-size: var(--font-size-2xl);
+    color: var(--color-text);
+}
+
+.caseDetail__description {
+    color: var(--color-text-muted);
+    line-height: 1.7;
+}
+
+
+/* ESTADÍSTICAS */
+
+.caseDetail__info {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    padding-block: var(--spacing-md);
+
+    background-color: rgb(7 18 27 / 65%);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+}
+
+.caseDetail__stat {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+
+    padding-inline: var(--spacing-sm);
+
+    color: var(--color-text-muted);
+}
+
+.caseDetail__stat + .caseDetail__stat {
+    border-left: 1px solid var(--color-border);
+}
+
+.caseDetail__stat svg {
+    flex-shrink: 0;
+}
+
+.caseDetail__stat div {
+    display: flex;
+    flex-direction: column;
+}
+
+.caseDetail__stat strong {
+    color: var(--color-text);
+    font-family: var(--font-heading);
+    font-size: var(--font-size-xl);
+    line-height: 1.2;
+}
+
+.caseDetail__stat span {
+    font-size: var(--font-size-xs);
+}
+
+
+/* PANEL DE ACCESO */
+
+.caseDetail__access {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+
+    padding: var(--spacing-lg);
+
+    background-color: var(--color-primary-soft);
+    border: 1px solid var(--color-primary-border);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-panel);
+}
+
+.caseDetail__accessHeader {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.caseDetail__accessHeader svg {
+    color: var(--color-text-muted);
+    flex-shrink: 0;
+}
+
+.caseDetail__accessHeader h2 {
+    font-size: var(--font-size-lg);
+}
+
+.caseDetail__access p {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+}
+
+
+/* BOTONES DE ACCESO */
+
+.caseDetail__actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-md);
+}
+
+.caseDetail__primary,
+.caseDetail__secondary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+
+    min-height: 2.75rem;
+    padding: var(--spacing-sm) var(--spacing-md);
+
+    border-radius: var(--radius-md);
+
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+
+    transition:
+        background-color var(--transition-fast),
+        box-shadow var(--transition-fast);
+}
+
+.caseDetail__primary {
+    background-color: var(--color-primary);
+    color: var(--color-text-on-primary);
+}
+
+.caseDetail__primary:hover {
+    background-color: var(--color-primary-hover);
+    box-shadow: var(--shadow-glow);
+}
+
+.caseDetail__secondary {
+    border: 1px solid var(--color-text-muted);
+    color: var(--color-text);
+}
+
+.caseDetail__secondary:hover {
+    background-color: var(--color-primary-soft);
+}
+
+
+/* ESTADOS DE CARGA Y ERROR */
+
+.caseDetail__message {
+    padding: var(--spacing-xl);
+
+    color: var(--color-text-muted);
+    text-align: center;
+}
+
+.caseDetail__message_error {
+    color: var(--color-error);
+}
+
+
+/* ESTADOS DE LA INVESTIGACIÓN */
+
+.caseDetail__locked {
+    color: var(--color-error);
+}
+
+.caseDetail__active {
+    color: var(--color-warning);
+}
+
+.caseDetail__completed {
+    color: var(--color-success);
+}
+
+.caseDetail__available {
+    color: var(--color-primary);
+}
+
+
+/* PROGRESO DE LA PARTIDA */
+
+.caseDetail__progress {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+}
+
+
+/* BOTONES Y ERRORES */
+
+button.caseDetail__primary {
+    width: 100%;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button.caseDetail__primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.caseDetail__access .caseDetail__error {
+    color: var(--color-error);
+    font-size: var(--font-size-sm);
+}
+
+
+/* ///////////////////////////////////////////////////////
+////////////////////// TABLET DESIGN /////////////////////
+////////////////////////////////////////////////////////// */
+
+@media (min-width: 768px) {
+
+    .caseDetail__dossier {
+        padding: 5.5rem 3.25rem 2.5rem;
+    }
+
+    .caseDetail__actions {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* ///////////////////////////////////////////////////////
+///////////////////// DESKTOP DESIGN /////////////////////
+////////////////////////////////////////////////////////// */
+
+@media (min-width: 1024px) {
+
+    .caseDetail {
+        padding-block: var(--spacing-xl);
+    }
+
+    .caseDetail__grid {
+        grid-template-columns:
+            minmax(0, 0.9fr)
+            minmax(0, 1.1fr);
+
+        gap: var(--spacing-2xl);
+    }
+
+    .caseDetail__content {
+        gap: var(--spacing-lg);
+    }
+
+    .caseDetail__title {
+        font-size: var(--font-size-2xl);
+    }
+
+    .caseDetail__dossier {
+        transform: rotate(-2deg);
+    }
+}

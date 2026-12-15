@@ -1,0 +1,143 @@
+/* PAra que parezca una ventana superpuesta */
+.notesBoard__overlay {
+    position: fixed; /* coloca la ventana sobre la página */
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-md);
+    background-color: rgb(0 0 0 / 80%);
+    backdrop-filter: blur(4px);
+}
+
+.notesBoard {
+    width: 100%;
+    max-width: 60rem;
+    max-height: 90dvh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-warning);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-panel);
+    overflow: hidden;
+}
+
+
+/* CABECERA */
+
+.notesBoard__header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-warning);
+}
+
+.notesBoard__title {
+    flex: 1;
+    min-width: 0;
+}
+
+.notesBoard__title h2 {
+    font-size: var(--font-size-lg);
+    color: var(--color-text);
+}
+
+.notesBoard__title p {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+}
+
+.notesBoard__close {
+    display: flex;
+    padding: var(--spacing-xs);
+    background: transparent;
+    border: none;
+    color: var(--color-text-muted);
+    cursor: pointer;
+}
+
+.notesBoard__close:hover {
+    color: var(--color-error);
+}
+
+
+/* TABLERO */
+
+.notesBoard__grid {
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-lg);
+    padding: var(--spacing-lg);
+    background-color: var(--color-background);
+    background-image:
+        radial-gradient(
+            var(--color-border) 1px,
+            transparent 1px
+        );
+    background-size: 18px 18px;
+    overflow-y: auto;
+}
+
+
+/* NUEVA NOTA */
+
+.notesBoard__add {
+    min-height: 12rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md);
+    background: transparent;
+    border: 1px dashed var(--color-warning);
+    border-radius: var(--radius-md);
+    color: var(--color-warning);
+    font: inherit;
+    cursor: pointer;
+}
+
+.notesBoard__add:hover {
+    background-color: rgb(255 188 66 / 8%);
+}
+
+
+/* PIE DEL TABLERO */
+
+.notesBoard__footer {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+    border-top: 1px solid var(--color-border);
+}
+
+
+/* TABLET */
+
+@media (min-width: 600px) {
+
+    .notesBoard__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* ESCRITORIO */
+
+@media (min-width: 1024px) {
+
+    .notesBoard__grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        padding: var(--spacing-xl);
+    }
+
+}
