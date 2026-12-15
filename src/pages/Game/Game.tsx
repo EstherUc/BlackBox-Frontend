@@ -15,15 +15,15 @@ import styles from "./Game.module.css";
 
 function Game() {
 
-    const { sessionId } = useParams();
-    const [session, setSession] = useState<Session | null>(null);
-    const [current, setCurrent] = useState<CurrentEnigma | null>(null);
-    const [answer, setAnswer] = useState("");
-    const [result, setResult] = useState<AnswerResult | null>(null);
-    const [isLoading, setIsLoading] = useState(true);
-    const [isSending, setIsSending] = useState(false);
-    const [error, setError] = useState("");
-    const [showNotes, setShowNotes] = useState(false);
+    const { sessionId } = useParams(); //Obtenemos el ID de la partida desde la URL
+    const [session, setSession] = useState<Session | null>(null);               //Datos de la partida actual
+    const [current, setCurrent] = useState<CurrentEnigma | null>(null);         //Datos del expediente y enigma actual
+    const [answer, setAnswer] = useState("");                                   //Respuesta que introduce el jugador
+    const [result, setResult] = useState<AnswerResult | null>(null);            //Resultado de la respuesta devuelto por la API
+    const [isLoading, setIsLoading] = useState(true);                           //Controla la carga inicial de los datos
+    const [isSending, setIsSending] = useState(false);                          //Controla el envío de peticiones y evita pulsaciones repetidas
+    const [error, setError] = useState("");                                     //Almacena los mensajes de error
+    const [showNotes, setShowNotes] = useState(false);                          //Controla la apertura y el cierre del tablero de notas
 
 
     //Recuperamos la partida y su enigma actual
