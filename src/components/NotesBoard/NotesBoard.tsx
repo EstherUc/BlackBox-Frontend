@@ -85,6 +85,7 @@ function NotesBoard({ userId, caseId, caseTitle, onClose }: NotesBoardProps) {
 
                 <div className={styles.notesBoard__grid}>
 
+                    {/* Recorremos el array de notas y renderizamos un componente StickyNote por cada una de ellas. */}
                     {notes.map(note => (
                         <StickyNote
                             key={note.id}
